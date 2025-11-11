@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختر الفئات</title>
+
+  <!-- Cairo Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom, #74ebd5, #ACB6E5);
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+    }
+
+    header {
+      background-color: #00695c;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      width: 80px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    .section1 {
+      border: 4px ridge #00695c;
+      border-radius: 30px;
+      padding: 10px;
+      margin: 20px auto;
+      font-size: 36px;
+      font-weight: bold;
+      width: 80%;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 95%;
+      margin: auto;
+    }
+
+    .card {
+      position: relative;
+      width: 240px;
+      aspect-ratio: 3/4;
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    .card input {
+      display: none;
+    }
+
+    .card-content {
+      border: 3px solid #ffffff;
+      height: 100%;
+      transition: border-color 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .content {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background-color:  #00695c;
+      color: white;
+      padding: 10px;
+    }
+
+    .card input:checked + .card-content {
+      border-color: blue;
+    }
+
+    button.start-btn {
+      background: #004daa;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-size: 24px;
+      margin: 20px auto;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+        height: auto;
+      }
+
+      .section1 {
+        font-size: 28px;
+      }
+
+      button.start-btn {
+        font-size: 20px;
+      }
+    }
+
+    .form-control {
+    display: block;
+    width: 200px;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--bs-body-color);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: var(--bs-body-bg);
+    background-clip: padding-box;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius:30px;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+@media (max-width: 576px) {
+      .card {
+        width: 50%;
+        height: 180px;
+      }
+    }
+
+ 
+  </style>
+
+  <script>
+    function toggleCheckBox(event) {
+    const checkbox = event.target;
+    const allCheckboxes = document.querySelectorAll('.card input[type="checkbox"]');
+    const checkedBoxes = document.querySelectorAll('.card input:checked');
+    const startButton = document.querySelector('.start-btn');
+
+    const maxSelections = 6;
+
+    // تحديث حالة زر البدء
+    startButton.style.display = checkedBoxes.length > 0 ? 'inline-block' : 'none';
+
+    // تعطيل أو تمكين الخيارات
+    if (checkedBoxes.length >= maxSelections) {
+      allCheckboxes.forEach(cb => {
+        if (!cb.checked) cb.disabled = true;
+      });
+    } else {
+      allCheckboxes.forEach(cb => cb.disabled = false);
+    }
+  }
+
+  function goToSelectSections() {
+    const selectedCards = [];
+    const checkboxes = document.querySelectorAll('.card input[type="checkbox"]');
+
+    checkboxes.forEach((checkbox) => {
+      if (checkbox.checked) {
+        const card = checkbox.closest('.card');
+        const img = card.querySelector('img');
+        const title = card.querySelector('h4');
+
+        selectedCards.push({
+          title: title.textContent.trim(),
+          imgSrc: img.getAttribute('src'),
+          imgAlt: img.getAttribute('alt')
+        });
+      }
+    });
+
+    if (selectedCards.length === 0) {
+      alert("يرجى اختيار بطاقة واحدة على الأقل");
+      return;
+    }
+
+    localStorage.setItem('selectedCards', JSON.stringify(selectedCards));
+    window.location.href = 'SelectSections.html';
+  }
+
+  function toggleCheckBox(event) {
+  const checkbox = event.target;
+  const allCheckboxes = document.querySelectorAll('.card input[type="checkbox"]');
+  const checkedBoxes = document.querySelectorAll('.card input:checked');
+  const startButton = document.querySelector('.start-btn');
+  const counter = document.getElementById('counter');
+
+  const maxSelections = 6;
+
+  // تحديث العدّاد
+  counter.textContent = `الفئات المختارة: ${checkedBoxes.length} / ${maxSelections}`;
+
+  // تحديث زر البدء
+  startButton.style.display = checkedBoxes.length > 0 ? 'inline-block' : 'none';
+
+  // تعطيل أو تمكين البطاقات
+  if (checkedBoxes.length >= maxSelections) {
+    allCheckboxes.forEach(cb => {
+      if (!cb.checked) cb.disabled = true;
+    });
+  } else {
+    allCheckboxes.forEach(cb => cb.disabled = false);
+  }
+}
+  </script>
+</head>
+
+<body>
+  <header>
+    <a><img src="image/jawbnny.png" style="border-radius: 12px;" alt="Logo" class="logo" /></a>
+    <nav>
+      <a href="main-page.html">| إنهاء اللعبة</a>
+      <a href="contact.html">| الخروج من اللعبة</a>
+    </nav>
+  </header>
+
+  <h1 class="section1">الفئات</h1>
+  <h2 id="counter" style="font-size: 22px; margin-bottom: 20px;">الفئات المختارة: 0 / 6</h2>
+
+ 
+
+  <section>
+    <div class="container">
+      <!-- Islamic -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/islamic.jpg" alt="اسلامي" />
+          <div class="content"><h4>اسلامي</h4></div>
+        </div>
+      </label>
+
+      <!-- Ertugrul -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/ErtugurlBey.png" alt="ارطغرل" />
+          <div class="content"><h4>ارطغرل</h4></div>
+        </div>
+      </label>
+
+      <!-- Cukur -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/cukur1.png" alt="الحفره" />
+          <div class="content"><h4>الحفره</h4></div>
+        </div>
+      </label>
+
+      <!-- Cars -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/cars.jpg" alt="سيارات" />
+          <div class="content"><h4>سيارات</h4></div>
+        </div>
+      </label>
+
+      <!-- Pokemon -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/pokemons.png" alt="بوكيمون" />
+          <div class="content">
+          <h4>البوكيمون</h4>
+          <span class="question-count" data-category="بوكيمون"></span>
+        </div>
+        </div>
+      </label>
+
+      <!-- Pokemon TCG -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/PokemonCards.png" alt="كروت البوكيمون" />
+          <div class="content">
+            <h4>كروت البوكيمون</h4>
+            
+          </div>
+        </div>
+      </label>
+
+      <!-- History -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/hist.jpg" alt="التاريخ" />
+          <div class="content"><h4>التاريخ</h4></div>
+        </div>
+      </label> 
+
+      <!-- Guess the Player -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/who is the player.jpg" alt="تخمين اللاعب" />
+          <div class="content"><h4>تخمين اللاعب</h4></div>
+        </div>
+      </label>
+
+      <!-- Maps -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/mapPointer.jpg" alt="خرائط " />
+          <div class="content"><h4> خرائط</h4></div>
+        </div>
+      </label>
+   
+
+    <!-- city & country -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/cca.jpg" alt="دول  عواصم " />
+          <div class="content"><h4> دول و عواصم</h4></div>
+        </div>
+      </label>
+
+      <!--Mall Of Kuwait-->
+       <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/Kuwait.png" alt="مجمعات الكويت " />
+          <div class="content"><h4>مجمعات الكويت</h4></div>
+        </div>
+      </label>
+        <!--City Of Kuwait-->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="https://live.staticflickr.com/3184/3022783957_db00931301_c.jpg" alt="مناطق الكويت " />
+          <div class="content"><h4>مناطق الكويت</h4></div>
+        </div>
+      </label>
+           <!-- Flags -->
+       <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="https://play-lh.googleusercontent.com/R8265bha5NqZT70CyBBwc76qL6jZHipXjTgW60BHG808ro-iwsMlkJ3M-LiWJJKmOYTN=w240-h480-rw" alt="اعلام " />
+          <div class="content"><h4>اعلام</h4></div>
+        </div>
+      </label>
+
+       <!-- gouse the country -->
+       <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/Guess-the-country.png" alt="خمن اسم الدولة " />
+          <div class="content"><h4>خمن اسم الدولة</h4></div>
+        </div>
+      </label>
+
+        <!-- oud music -->
+       <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/oud3.png" alt="عدنيات" />
+          <div class="content"><h4>عدنيات </h4></div>
+        </div>
+      </label>
+
+
+       <!-- fish -->
+       <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/fishing.png" alt="الصيادون" />
+          <div class="content"><h4>الصيادون </h4></div>
+        </div>
+      </label>
+
+      <!-- who is the reader -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/Quraan.png" alt="من القارئ" />
+          <div class="content"><h4>من القارئ</h4></div>
+        </div>
+      </label>
+
+
+
+      <!-- series names -->
+      <label class="card">
+        <input type="checkbox" onclick="toggleCheckBox(event)" />
+        <div class="card-content">
+          <img src="image/KWS.png" alt="خمن اسم المسلسل" />
+          <div class="content"><h4>خمن اسم المسلسل</h4></div>
+        </div>
+      </label>
+
+
+    </div>   
+  </section>
+
+           <!-- Team Name -->
+  <div class="container" style="margin-top: 30px; max-width: 500px;">
+  <div class="text-center mb-4">
+    <input type="text" id="gameName" class="form-control form-control-lg text-center" placeholder="اسم اللعبة" oninput="autoSaveGameInfo()" style="font-weight: bold; font-size: 20px;" />
+  </div>
+  <div class="row g-3 justify-content-center">
+    <div class="col-md-6 text-center">
+      <label for="team1" class="mb-2" style="color: #007bff; font-weight: bold;">فريق 1 </label>
+      <input type="text" id="team1" class="form-control text-center" placeholder="اسم الفريق الاول" oninput="autoSaveGameInfo()" style="font-weight: bold; background-color: #e3f2fd;" />
+    </div>
+    <div class="col-md-6 text-center">
+      <label for="team2" class="mb-2" style="color: #dc3545; font-weight: bold;">فريق 2 </label>
+      <input type="text" id="team2" class="form-control text-center" placeholder="اسم الفريق الثاني" oninput="autoSaveGameInfo()" style="font-weight: bold; background-color: #f8d7da;" />
+    </div>
+  </div>
+</div>
+
+
+   <button onclick="goToSelectSections()" class="start-btn">ابدأ</button>
+
+   <script>
+    //حفظ الاسماء
+  function autoSaveGameInfo() {
+  const gameName = document.getElementById('gameName').value.trim();
+  const team1 = document.getElementById('team1').value.trim();
+  const team2 = document.getElementById('team2').value.trim();
+
+  localStorage.setItem("gameName", gameName);
+  localStorage.setItem("team1", team1);
+  localStorage.setItem("team2", team2);
+}
+
+ 
+
+
+
+  // عدد الأسئلة لكل فئة (يمكن تحميله من JSON أو قاعدة بيانات لاحقاً)
+  
+  // دالة لتحديث عدد الأسئلة عند التحميل
+  function updateQuestionCounts() {
+    const spans = document.querySelectorAll(".question-count");
+    spans.forEach(span => {
+      const category = span.dataset.category;
+      const total = questionsData[category] || 0;
+      const remaining = total; // لاحقاً: يمكن تقليله بعد كل سؤال
+      span.textContent = `${remaining}/${total} أسئلة`;
+    });
+  }
+
+   
+
+ 
+
+  // استدعاء التحديث عند تحميل الصفحة
+  document.addEventListener("DOMContentLoaded", updateQuestionCounts);
+</script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+ const questionsDB = {
+                 // اسلامي
+    "اسلامي": {
+      //100
+      "100": [
+        {
+          question: "ما هو أول مسجد بُني في الإسلام؟",
+          type: "image",
+          src: "image/mosque.jpg",
+          answer: "مسجد قباء"
+        },
+        {
+          question: "ما اسم الصلاة التي لا ركوع فيها؟",
+          type: "text",
+          answer: "صلاة الجنازة"
+        },
+         {
+          question: "في أي شهر يصوم المسلمون؟",
+          type: "image",
+          src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ramadan_Lanterns_Cairo.jpg/800px-Ramadan_Lanterns_Cairo.jpg",
+          answer: "شهر رمضان"
+        },
+        {
+          question: "ما اسم السورة التي تبدأ بـ (الرحمن)؟",
+          type: "text",
+          answer: "سورة الرحمن"
+        },
+        {
+          question: "شاهد الفيديو، ماذا يحدث في هذا المكان؟",
+          type: "video",
+          src: "https://www.islamicity.org/data/media/1/kaaba-tawaf.mp4",
+          answer: "الطواف حول الكعبة"
+        },
+         {
+          question: "ما اسم المسجد الموجود في الصورة؟",
+          type: "image",
+          src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Masjid_al-Haram_Makkah.jpg/800px-Masjid_al-Haram_Makkah.jpg",
+          answer: "المسجد الحرام"
+        },
+        {
+          question: "ما هو اسم نبي ابتلعه الحوت؟",
+          type: "text",
+          answer: "يونس عليه السلام"
+        },
+        {
+          question: "استمع إلى التلاوة، ما اسم السورة؟",
+          type: "audio",
+          src: "https://www.quranicaudio.com/download/abdul_baset/mujawwad/001.mp3",
+          answer: "سورة الفاتحة"
+        }
+      ],
+              //200
+      "200" :[
+         {
+          question: "استمع إلى هذا الصوت وحدد السورة:",
+          type: "audio",
+          src: "audio/012 (mp3cut.net).mp3",
+          answer: "سورة يوسف"
+        },
+         {
+          question: "ما هي السورة التي تُسمى قلب القرآن؟",
+          type: "text",
+          answer: "سورة يس"
+        },
+        {
+          question: "في أي غزوة كُسرت رباعية النبي ﷺ؟",
+          type: "image",
+          src: "image/uhud_battle.jpg",
+          answer: "غزوة أحد"
+        },
+        {
+          question: "استمع إلى هذه الآية، من أي سورة؟",
+          type: "audio",
+          src: "audio/SurahYaseen.mp3",
+          answer: "سورة يس"
+        }
+
+      ],
+
+               //300
+      "300": [
+    {
+      question: "كم كان عمر النبي ﷺ عند البعثة؟",
+      type: "text",
+      answer: "40 سنة"
+    },
+    {
+      question: "شاهد هذا المقطع، إلى ماذا يشير؟",
+      type: "video",
+      src: "video/hijrah.mp4",
+      answer: "هجرة النبي ﷺ من مكة إلى المدينة"
+    },
+    {
+      question: "في أي عام حدثت الهجرة النبوية؟",
+      type: "text",
+      answer: "سنة 622 ميلادية"
+    }
+  ],
+
+  //400
+   "400": [
+    {
+      question: "من هو الصحابي الذي لقبه النبي ﷺ بـ \"أمين الأمة\"؟",
+      type: "text",
+      answer: "أبو عبيدة بن الجراح"
+    },
+    {
+      question: "شاهد هذه الصورة، ما اسم المعركة التي انتصر فيها المسلمون رغم قلة عددهم؟",
+      type: "image",
+      src: "image/badr_battle.jpg",
+      answer: "غزوة بدر"
+    },
+      {
+      question: "من هو الخليفة الذي أمر بجمع القرآن في مصحف واحد؟",
+      type: "text",
+      answer: "أبو بكر الصديق"
+    }
+  ],
+
+  //500
+  "500":[
+    {
+  question: "كم عدد مرات ذكر اسم \"فرعون\" في القرآن؟",
+  type: "text",
+  answer: "74 مرة"
+},
+{
+  question: "شاهد الفيديو، ماذا يمثل هذا المشهد؟",
+  type: "video",
+  src: "video/hijrah_scene.mp4",
+  answer: "هجرة النبي ﷺ من مكة إلى المدينة"
+}
+  ]
+
+  
+
+    },
+
+                //ارطغرل
+
+    "ارطغرل": {
+      //100
+      "100": [
+        {
+          question: "من هو والد أرطغرل؟",
+          type: "text",
+          answer: "سليمان شاه"
+        },
+        {
+          question: "من هو رفيق درب أرطغرل الشجاع؟",
+          type: "image",
+          src: "image/ertugurl(1).jpeg",
+          answer: "تورغوت"
+        }
+      ],
+
+      //200
+       "200": [
+         {
+        question: "ما اسم القبيلة التي ينتمي إليها أرطغرل؟",
+        type: "text",
+        answer: "قبيلة الكايي"
+      },
+      {
+        question: "شاهد الصورة: من هي زوجة أرطغرل؟",
+        type: "image",
+        src: "image/halime.jpg",
+        answer: "حليمة خاتون"
+      }
+      ],
+
+      //300
+       "300": [
+        {
+        question: "من هو القائد المغولي الذي واجهه أرطغرل في الموسم الرابع؟",
+        type: "text",
+        answer: "نويان"
+      },
+      {
+        question: "شاهد هذا المقطع: ما اسم المعركة التي جرت في هذا المشهد؟",
+        type: "video",
+        src: "video/battle_of_kayi.mp4",
+        answer: "معركة قبيلة الكايي ضد المغول"
+      }
+      ],
+
+      //400
+       "400": [
+        {
+        question: "ما اسم القلعة التي حاول أرطغرل تحريرها من الصليبيين؟",
+        type: "text",
+        answer: "قلعة كاراجاهيسار"
+      },
+      {
+        question: "من هو الشاعر والمفكر الذي استشار أرطغرل مرارًا؟",
+        type: "image",
+        src: "image/ibn_arabi.jpg",
+        answer: "ابن عربي"
+      }
+      ],
+
+      //500
+       "500": [
+        {
+        question: "كم عدد إخوّة أرطغرل الذين ذُكروا في المسلسل؟",
+        type: "text",
+        answer: "3 (سونغورتيكين، غوندودو، ديندار)"
+      },
+      {
+        question: "شاهد المقطع، ما الحدث التاريخي الذي يُمثله؟",
+        type: "video",
+        src: "video/ertugrul_legacy.mp4",
+        answer: "تأسيس الدولة العثمانية على يد عثمان بن أرطغرل"
+        }
+      ]
+    },
+
+               //البوكيمون
+    "البوكيمون": {
+  "100": [
+    {
+      question: "ما اسم هذا البوكيمون؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/025.png", // بيكاتشو
+      answer: "بيكاتشو"
+    },
+    {
+      question: "أي بوكيمون معروف بأنه أول بوكيمون في البوكيدكس؟",
+      type: "text",
+      answer: "بولباسور"
+    }
+  ],
+
+  "200": [
+    {
+      question: "ما اسم هذا البوكيمون الذي يستخدم الماء؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/007.png", // سكويرتل
+      answer: "سكويرتل"
+    },
+    {
+       question: "ما اسم هذا البوكيمون؟",
+       type: "image",
+       src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/006.png",
+       answer: "تشاريزارد (Charizard)"
+    },
+    {
+      question: "من هو البوكيمون الأسطوري الذي يشبه طائرًا ناريًا؟",
+      type: "text",
+      answer: "مولتريس"
+    }
+  ],
+
+  "300": [
+    {
+      question: "ما اسم هذا البوكيمون الأسطوري؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/150.png", // ميوتو
+      answer: "ميوتو"
+    },
+    {
+      question: "من هو المدرب الرئيسي في سلسلة بوكيمون؟",
+      type: "text",
+      answer: "آش كيتشام"
+    }
+  ],
+
+  "400": [
+    {
+      question: "ما اسم هذا البوكيمون الناري الشهير من الجيل الأول؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/006.png", // تشاريزارد
+      answer: "تشاريزارد"
+    },
+    {
+      question: "أي نوع من البوكيمونات هو 'جيراتينا'؟",
+      type: "text",
+      answer: "شبح / تنين (Ghost/Dragon)"
+    }
+  ],
+  
+  "500": [
+    {
+      question: "ما اسم هذا البوكيمون الأسطوري الذي يمثل الزمن؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/483.png", // ديالجا
+      answer: "ديالجا"
+    },
+    {
+      question: "أي بوكيمون يمكنه التطور إلى 8 أشكال مختلفة؟",
+      type: "text",
+      answer: "إيفي (Eevee)"
+    },
+    {
+      question: "ما اسم البوكيمون الأسطوري الذي يُقال أنه خلق البوكيمونات الأخرى؟",
+      type: "text",
+      answer: "أركيوس (Arceus)"
+    }
+  ]
+},
+
+
+             // التاريخ
+"التاريخ": {
+  // سهلة - 100 نقطة
+  "100": [
+    {
+      question: "في أي قارة بدأت الثورة الصناعية؟",
+      type: "text",
+      answer: "أوروبا"
+    },
+    {
+      question: "من هو أول رئيس للولايات المتحدة؟",
+      type: "text",
+      answer: "جورج واشنطن"
+    }
+  ],
+
+  // سهلة إلى متوسطة - 200 نقطة
+  "200": [
+    {
+      question: "شاهد الصورة وحدد اسم هذا القائد الإسلامي:",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Saladin_by_Marco_Basan.jpg",
+      answer: "صلاح الدين الأيوبي"
+    },
+    {
+      question: "في أي سنة فُتحت مدينة مكة في الإسلام؟",
+      type: "text",
+      answer: "8 هـ"
+    }
+  ],
+
+  // متوسطة - 300 نقطة
+  "300": [
+    {
+      question: "في أي عام بدأت الحرب العالمية الأولى؟",
+      type: "text",
+      answer: "1914"
+    },
+    {
+      question: "من القائد المسلم الذي فتح الأندلس؟",
+      type: "text",
+      answer: "طارق بن زياد"
+    }
+  ],
+
+  // متوسطة إلى صعبة - 400 نقطة
+  "400": [
+    {
+      question: "شاهد هذا الفيديو القصير وحدد اسم المدينة التاريخية:",
+      type: "video",
+      src: "https://ia800207.us.archive.org/19/items/historicalVideoJerusalem/jerusalem.mp4",
+      answer: "القدس"
+    },
+    {
+      question: "ما اسم الملك الذي بنى حدائق بابل المعلقة؟",
+      type: "text",
+      answer: "نبوخذ نصر"
+    }
+  ],
+
+  // صعبة - 500 نقطة
+  "500": [
+    {
+      question: "ما اسم المعركة التي هزم فيها صلاح الدين الصليبيين وأسر ملكهم؟",
+      type: "text",
+      answer: "معركة حطين"
+    },
+    {
+      question: "من هو أول من اخترع الطباعة؟",
+      type: "text",
+      answer: "يوهان غوتنبرغ"
+    },
+    {
+      question: "ما اسم الإمبراطور الفرنسي الذي نُفي مرتين؟",
+      type: "text",
+      answer: "نابليون بونابرت"
+    }
+  ]
+},
+
+       // كروت البوكيمون
+
+       "كروت البوكيمون": {
+  // سهلة - 100
+  "100": [
+    {
+      question: "ما اسم هذا البوكيمون الشهير؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SM1/SM1_EN_35.png",
+      answer: "بيكاتشو (Pikachu)"
+    },
+    {
+      question: "ما نوع هذا البوكيمون؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SM9/SM9_EN_15.png",
+      answer: "نار (Fire)"
+    }
+  ],
+
+  // 200 نقطة
+  "200": [
+    {
+      question: "ما اسم هذا البوكيمون؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SM10/SM10_EN_30.png",
+      answer: "جاستلي (Gastly)"
+    },
+    {
+      question: "هل هذا البوكيمون من النوع الكهربائي؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SM9/SM9_EN_44.png",
+      answer: "نعم، إنه Magnemite (نوع كهربائي وحديدي)"
+    }
+  ],
+
+  // متوسطة - 300
+  "300": [
+    {
+      question: "ما اسم هذا البوكيمون؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/XY12/XY12_EN_11.png",
+      answer: "شارزارد (Charizard)"
+    },
+    {
+      question: "ما اسم تطور Eevee في هذا الكرت؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SWSH04/SWSH04_EN_49.png",
+      answer: "فلياريون (Flareon)"
+    }
+  ],
+
+  // 400 نقطة
+  "400": [
+    {
+      question: "أي من البوكيمونات يظهر في هذا الكرت الأسطوري؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SM75/SM75_EN_69.png",
+      answer: "زايغارد (Zygarde)"
+    },
+    {
+      question: "ما نوع هذا البوكيمون الظاهر في الصورة؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SWSH03/SWSH03_EN_35.png",
+      answer: "نار (Cinderace)"
+    }
+  ],
+
+  // صعبة - 500
+  "500": [
+    {
+      question: "أي جيل ينتمي إليه هذا البوكيمون الأسطوري؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/SM75/SM75_EN_60.png",
+      answer: "الجيل السابع (Generation VII)"
+    },
+    {
+      question: "هذا الكرت نادر جدًا – ما اسم البوكيمون فيه؟",
+      type: "image",
+      src: "https://assets.pokemon.com/assets/cms2/img/cards/web/XY12/XY12_EN_69.png",
+      answer: "ميتو (Mewtwo)"
+    }
+  ]
+},
+
+      //الحفرة
+
+      "الحفره": {
+  // 100 - سهلة
+  "100": [
+    {
+      question: "ما اسم بطل مسلسل الحفرة؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/6/64/Aras_Bulut_İynemli.jpg",
+      answer: "ياماش كوشوفالي"
+    },
+    {
+      question: "ما اسم الحي الذي تدور فيه أحداث المسلسل؟",
+      type: "text",
+      answer: "الحفرة"
+    }
+  ],
+
+  // 200 - سهلة
+  "200": [
+    {
+      question: "استمع إلى هذه الموسيقى وحدد المسلسل:",
+      type: "audio",
+      src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",  
+      answer: "مسلسل الحفرة (موسيقى البداية)"
+    },
+    {
+      question: "من هو والد ياماش في المسلسل؟",
+      type: "text",
+      answer: "ادريس كوشوفالي"
+    }
+  ],
+
+  // 300 - متوسطة
+  "300": [
+    {
+      question: "من هو هذا الشخص من عصابة الحفرة؟",
+      type: "image",
+      src: "https://i.ytimg.com/vi/WZ1ywy2gqN4/hqdefault.jpg",
+      answer: "سليم كوشوفالي"
+    },
+    {
+      question: "كم عدد إخوة ياماش في المسلسل؟",
+      type: "text",
+      answer: "3"
+    }
+  ],
+
+  // 400 - متوسطة
+  "400": [
+    {
+      question: "ما اسم زوجة ياماش في المسلسل؟",
+      type: "text",
+      answer: "سناء"
+    },
+    {
+      question: "من الذي خان الحفرة وتحالف مع الأعداء؟",
+      type: "video",
+      src: "https://www.w3schools.com/html/mov_bbb.mp4",  
+      answer: "جميل"
+    }
+  ],
+
+  // 500 - صعبة
+  "500": [
+    {
+      question: "ما اسم المنظمة السرية التي واجهها ياماش في الموسم الثالث؟",
+      type: "text",
+      answer: "كارجا"
+    },
+    {
+      question: "في أي موسم قُتل إدريس كوشوفالي؟",
+      type: "text",
+      answer: "الموسم الثاني"
+    },
+    {
+      question: "شاهد المقطع وحدد اسم الشخصية:",
+      type: "video",
+      src: "https://www.w3schools.com/html/movie.mp4",  
+      answer: "أكين كوشوفالي"
+    }
+  ]
+},
+
+   //سيارات
+
+   "سيارات": {
+  // 100 - سهلة
+  "100": [
+    {
+      question: "ما اسم هذه السيارة الشهيرة؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/8/87/Toyota_Corolla_1.6_VVT-i_2010_%28Front%29.jpg",
+      answer: "تويوتا كورولا"
+    },
+    {
+      question: "ما اسم الشركة المصنعة لشعار هذه السيارة؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/2/22/Honda-logo.png",
+      answer: "هوندا"
+    }
+  ],
+
+  // 200 - سهلة
+  "200": [
+    {
+      question: "ما هي جنسية شركة فورد؟",
+      type: "text",
+      answer: "أمريكية"
+    },
+    {
+      question: "ما اسم هذه السيارة؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Volkswagen_Golf_VI_front_20100718.jpg",
+      answer: "فولكس فاجن جولف"
+    }
+  ],
+
+  // 300 - متوسطة
+  "300": [
+    {
+      question: "ما اسم نظام الدفع الذي يوزع القوة على جميع الإطارات؟",
+      type: "text",
+      answer: "الدفع الرباعي (4WD أو AWD)"
+    },
+    {
+      question: "ما اسم هذه السيارة الرياضية؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Nissan_GT-R_2017_Geneva.jpg",
+      answer: "نيسان GTR"
+    }
+  ],
+
+  // 400 - متوسطة
+  "400": [
+    {
+      question: "أي من الشركات التالية تصنع محركات الفورمولا 1؟",
+      type: "text",
+      answer: "مرسيدس، فيراري، رينو، هوندا"
+    },
+    {
+      question: "ما اسم هذه السيارة الخارقة؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/3/36/Lamborghini_Aventador_LP_700-4_Orange.jpg",
+      answer: "لامبورغيني أفينتادور"
+    }
+  ],
+
+  // 500 - صعبة
+  "500": [
+    {
+      question: "ما اسم أول سيارة في التاريخ؟",
+      type: "text",
+      answer: "كارل بنز باتنت موتورفاغن (1886)"
+    },
+    {
+      question: "ما اسم هذه السيارة الكهربائية الفاخرة؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Tesla_Model_S_02_2013.jpg",
+      answer: "تسلا موديل S"
+    },
+    {
+      question: "ما اسم السيارة التي تُعرف بلقب 'Godzilla'؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/4/47/Nissan_Skyline_GT-R_R34_Nur_001.jpg",
+      answer: "نيسان سكايلاين GTR R34"
+    }
+  ]
+},
+
+   //خمن اللاعب
+
+   "تخمين اللاعب": {
+  // 100 - سهلة
+  "100": [
+    {
+      question: "من هذا اللاعب؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/8/80/Lionel_Messi_20180626.jpg",
+      answer: "ليونيل ميسي"
+    },
+    {
+      question: "اسمع الصوت وتخمين اللاعب المتحدث:",
+      type: "audio",
+      src: "https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav",  // استبدل بصوت حقيقي لاحقاً
+      answer: "كريستيانو رونالدو"
+    }
+  ],
+
+  // 200 - سهلة
+  "200": [
+    {
+      question: "من هذا اللاعب المعروف بسرعته؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kylian_Mbappé_2019.jpg",
+      answer: "كيليان مبابي"
+    },
+    {
+      question: "شاهد هذا المقطع وخمّن اللاعب:",
+      type: "video",
+      src: "https://media.w3.org/2010/05/sintel/trailer.mp4",  // مقطع افتراضي
+      answer: "نيمار"
+    }
+  ],
+
+  // 300 - متوسطة
+  "300": [
+    {
+      question: "من هذا اللاعب الذي فاز بكأس العالم 1998؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Zidane_2008.jpg",
+      answer: "زين الدين زيدان"
+    },
+    {
+      question: "من هذا اللاعب المعروف برقم 7 في مانشستر يونايتد؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Cristiano_Ronaldo_2018.jpg",
+      answer: "كريستيانو رونالدو"
+    }
+  ],
+
+  // 400 - متوسطة
+  "400": [
+    {
+      question: "من هذا اللاعب البرازيلي الأسطوري؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Pel%C3%A9_1970.jpg",
+      answer: "بيليه"
+    },
+    {
+      question: "من هذا اللاعب الفرنسي الفائز بالكرة الذهبية؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Karim_Benzema_2018.jpg",
+      answer: "كريم بنزيما"
+    }
+  ],
+
+  // 500 - صعبة
+  "500": [
+    {
+      question: "من هذا اللاعب النيجيري المعتزل؟",
+      type: "image",
+      src: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Nwankwo_Kanu_-_2010.jpg",
+      answer: "نوانكو كانو"
+    },
+    {
+      question: "من اللاعب الذي سجّل هذا الهدف الشهير؟",
+      type: "video",
+      src: "https://media.w3.org/2010/05/bunny/movie.mp4",  // مثال مؤقت
+      answer: "دييغو مارادونا"
+    },
+    {
+      question: "من المتحدث في هذا المقطع الصوتي؟",
+      type: "audio",
+      src: "https://www2.cs.uic.edu/~i101/SoundFiles/gettysburg10.wav",  // مثال فقط
+      answer: "رونالدينيو"
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+  };

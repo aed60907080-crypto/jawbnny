@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>الفئات المختارة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+       background: linear-gradient(to bottom, #74ebd5, #ACB6E5);
+       font-family: 'Cairo', sans-serif;
+       text-align: center;
+    }
+    h1, h2, h4 {
+      font-weight: bold;
+      font-family: 'Cairo', sans-serif;  
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+    .categories-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .category-card {
+      width: 220px;
+      border: 3px solid #00695c;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background-color: white;
+    }
+    .category-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .category-card h4 {
+      background-color: #00695c;
+      color: white;
+      margin: 0;
+      padding: 10px;
+      font-size: 20px;
+    }
+    .category-card .btn {
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    @media (max-width: 768px) {
+      .category-card {
+        width: 90%;
+      }
+    }
+    .score-card {
+      border: 3px solid #0d6efd;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 20px auto;
+      width: 300px;
+      background-color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .score-card h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: #0d6efd;
+    }
+    .score-card p {
+      font-size: 32px;
+      font-weight: bold;
+      color: #212529;
+    }
+    .btn-reset {
+      margin-top: 10px;
+      font-size: 16px;
+      padding: 6px 20px;
+      border-radius: 10px;
+    }
+    .Scores {
+      display:flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    header {
+      background-color: #00695c;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      width: 80px;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    .active-turn {
+      box-shadow: 0 0 10px 3px #0d6efd;
+      border-color: #0d6efd !important;
+    }
+  </style>
+</head>
+<body>
+   <header>
+    <a><img src="image/jawbnny.png" style="border-radius: 12px;" alt="Logo" class="logo" /></a>
+    <h1 id="displayGameName"></h1>
+    <nav>
+        <a href="#" onclick="endGame(); return false;">| إنهاء اللعبة</a>
+    </nav>
+  </header>
+  <h1>لعبتنا الثقافية</h1>
+  <button class="btn btn-primary btn-reset" onclick="switchTurn()">🔁 تبديل الدور</button>
+
+  <p id="turnIndicator" style="font-weight:bold; font-size:1.3rem; margin-bottom:30px"></p>
+
+  <h4 class="mb-4">الفئات التي قمت باختيارها</h4>
+
+  <div class="categories-container" id="selectedCategories"></div>
+
+  <div class="Scores">
+    <div class="score-card" id="team1Card">
+      <h2 id="displayTeam1"></h2>
+      <p id="team1Score">0</p>
+      <button class="btn btn-warning btn-reset" onclick="applyPenalty('team1', 100)">بطاقة صفراء -100</button>
+      <button class="btn btn-danger btn-reset" onclick="applyPenalty('team1', 300)">بطاقة حمراء -300</button>
+    </div>
+
+    <div class="score-card" id="team2Card">
+      <h2 id="displayTeam2"></h2>
+      <p id="team2Score">0</p>
+      <button class="btn btn-warning btn-reset" onclick="applyPenalty('team2', 100)">بطاقة صفراء -100</button>
+      <button class="btn btn-danger btn-reset" onclick="applyPenalty('team2', 300)">بطاقة حمراء -300</button>
+    </div>
+  </div>
+
+  
+<script>
+  const selected = JSON.parse(localStorage.getItem('selectedCards')) || [];
+  const container = document.getElementById('selectedCategories');
+  const answeredQuestions = JSON.parse(localStorage.getItem('answeredQuestions')) || [];
+  const points = [100, 200, 300, 400, 500];
+
+  selected.forEach(cat => {
+    const card = document.createElement('div');
+    card.className = 'category-card';
+
+    let pointsButtons = '';
+    points.forEach(p => {
+      const questionKey = `${cat.title}_${p}`;
+      const answered = answeredQuestions.includes(questionKey);
+
+      pointsButtons += `<a href="question.html?category=${encodeURIComponent(cat.title)}&points=${p}" 
+                        class="btn m-1 ${answered ? 'btn-success disabled' : 'btn-outline-primary'}" 
+                        ${answered ? 'tabindex="-1" aria-disabled="true"' : ''}>${p}</a>`;
+    });
+
+    card.innerHTML = `
+      <img src="${cat.imgSrc}" alt="${cat.imgAlt}" />
+      <h4>${cat.title}</h4>
+      <div class="p-2">
+        ${pointsButtons}
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const gameName = localStorage.getItem("gameName") || "لعبتنا الثقافية";
+    const team1 = localStorage.getItem("team1") || "الفريق 1";
+    const team2 = localStorage.getItem("team2") || "الفريق 2";
+
+    document.getElementById("displayGameName").textContent = gameName;
+    document.getElementById("displayTeam1").textContent = team1;
+    document.getElementById("displayTeam2").textContent = team2;
+
+    if (!localStorage.getItem('currentTurn')) localStorage.setItem('currentTurn', 'team1');
+    updateTurnUI();
+  });
+
+  function loadScores() {
+    const scores = JSON.parse(localStorage.getItem('teamScores')) || { team1: 0, team2: 0 };
+    document.getElementById('team1Score').textContent = scores.team1;
+    document.getElementById('team2Score').textContent = scores.team2;
+  }
+
+  function applyPenalty(team, amount) {
+    const scores = JSON.parse(localStorage.getItem('teamScores')) || { team1: 0, team2: 0 };
+    scores[team] = Math.max(0, scores[team] - amount);
+    localStorage.setItem('teamScores', JSON.stringify(scores));
+    loadScores();
+  }
+
+  function updateTurnUI() {
+    const team1 = localStorage.getItem("team1") || "الفريق 1";
+    const team2 = localStorage.getItem("team2") || "الفريق 2";
+    const currentTurn = localStorage.getItem("currentTurn") || "team1";
+    
+
+    document.getElementById("turnIndicator").textContent = `🔷 الدور الآن على: ${currentTurn === 'team1' ? team1 : team2}`;
+
+    document.getElementById("team1Card").classList.toggle("active-turn", currentTurn === "team1");
+    document.getElementById("team2Card").classList.toggle("active-turn", currentTurn === "team2");
+  }
+
+  function switchTurn() {
+    const currentTurn = localStorage.getItem("currentTurn") || "team1";
+    const nextTurn = currentTurn === "team1" ? "team2" : "team1";
+    localStorage.setItem("currentTurn", nextTurn);
+    updateTurnUI();
+  }
+
+  function checkIfGameEnded() {
+    let totalQuestions = selected.length * points.length;
+    if (answeredQuestions.length >= totalQuestions) {
+      window.location.href = 'result.html';
+    }
+  }
+
+  loadScores();
+  checkIfGameEnded();
+
+
+ 
+</script>
+
+<script>
+ 
+
+ 
+
+
+ 
+  
+    
+
+ 
+
+
+
+  function endGame() {
+    // حذف بيانات اللعبة
+    localStorage.removeItem("selectedCards");
+    localStorage.removeItem("selectedQuestions");
+    localStorage.removeItem("answeredQuestions");
+    localStorage.removeItem("currentTurn");
+    localStorage.removeItem("teamScores");
+    localStorage.removeItem("gameStarted");
+
+    // إعادة تعيين الرصيد إذا رغبت بذلك:
+    // localStorage.setItem("balance", 5);
+
+    // العودة إلى الصفحة الرئيسية
+    window.location.href = "main-page.html";
+  }
+</script>
+</body>
+</html>

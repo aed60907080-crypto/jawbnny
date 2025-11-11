@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>عرض السؤال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom, #f0f0f0, #cdefff);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .question-card {
+      background-color: white;
+      border: 3px solid #00695c;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #00695c;
+    }
+
+    .media {
+      margin: 20px 0;
+    }
+
+    #timer {
+      font-size: 24px;
+      font-weight: bold;
+      color: red;
+      margin-bottom: 15px;
+    }
+
+    #answerSection {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .text-success {
+      color: #f70303 !important;
+      font-weight: bold;
+      border: solid #00695c;
+      border-radius: 24px;
+      padding: 5px;
+    }
+
+    .fs-5 {
+      font-size: 1.25rem !important;
+      font-weight: bold;
+      border: solid gray;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    /* تكبير صورة السؤال */
+    #questionImage {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: zoom-in;
+      border-radius: 12px;
+    }
+
+    #questionImage.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+      z-index: 100;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<div class="question-card">
+  <h2 id="categoryTitle">عنوان الفئة</h2>
+  <h4 id="pointsTitle">النقاط</h4>
+  <div id="timer">الوقت: 60 ثانية</div>
+  <p id="questionText" class="fs-5">هنا السؤال...</p>
+  <div class="media" id="mediaContainer">
+    <img id="questionImage" src="https://via.placeholder.com/600x400" alt="صورة السؤال" width="100%" style="display:block;" />
+    <audio id="questionAudio" controls style="width: 100%; display: none;"></audio>
+  </div>
+
+  <button id="showAnswerBtn" class="btn btn-primary mt-3">عرض الجواب</button>
+
+  <div id="answerSection">
+    <hr />
+    <h5>الإجابة:</h5>
+    <p id="answerText" class="fs-5 text-success">هذا هو الجواب النموذجي للسؤال.</p>
+    <img id="answerImage" src="https://via.placeholder.com/400x300" alt="صورة الإجابة" style="display:block; max-width: 100%; border-radius: 12px; margin-top: 10px;" />
+    <p class="text-muted">عدد النقاط: <strong id="answerPoints">100</strong></p>
+    <div class="team-buttons">
+      <p class="mb-3 fw-bold">من الفريق الذي أجاب بشكل صحيح؟</p>
+      <button id="btnTeam1" class="btn btn-success btn-team" onclick="selectWinner('team1')">الفريق 1</button>
+      <button id="btnTeam2" class="btn btn-success btn-team" onclick="selectWinner('team2')">الفريق 2</button>
+      <button class="btn btn-secondary btn-team" onclick="noOneAnswered()">لم يُجب أحد</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // تحميل أسماء الفرق
+    const team1 = localStorage.getItem("team1") || "الفريق 1";
+    const team2 = localStorage.getItem("team2") || "الفريق 2";
+    document.getElementById("btnTeam1").textContent = team1;
+    document.getElementById("btnTeam2").textContent = team2;
+
+    // عرض الإجابة
+    document.getElementById("showAnswerBtn").addEventListener("click", function () {
+      document.getElementById("answerSection").style.display = "block";
+    });
+
+   // تكبير صورة السؤال
+    const questionImage = document.getElementById('questionImage');
+    questionImage.addEventListener('click', function () {
+      questionImage.classList.toggle('zoomed');
+    });
+  });
+
+  function selectWinner(team) {
+    alert("تم اختيار " + (team === 'team1' ? localStorage.getItem("team1") : localStorage.getItem("team2")));
+  }
+
+  function noOneAnswered() {
+    alert("لم يُجب أحد على هذا السؤال.");
+  }
+
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

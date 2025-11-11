@@ -1,0 +1,199 @@
+<div>
+            <label><input type="checkbox" class="categoryCheckbox" value="science"> العلوم</label>
+            <label><input type="checkbox" class="categoryCheckbox" value="history"> التاريخ</label>
+            <label><input type="checkbox" class="categoryCheckbox" value="sports"> الرياضة</label>
+            <label><input type="checkbox" class="categoryCheckbox" value="cukur"> الحفرة</label>
+            <label><input type="checkbox" class="categoryCheckbox" value="osman"> عثمان</label>
+          
+        </div>
+        <style>
+
+        button,input,optgroup,select,textarea {
+              font-family: inherit;
+              font-feature-settings: inherit;
+              font-variation-settings: inherit;
+              font-size: 100%;
+              font-weight: inherit;
+              line-height: inherit;
+              color: inherit;
+              margin: 0;
+              padding: 0
+          }
+
+
+          table {
+              text-indent: 0;
+              border-color: inherit;
+              border-collapse: collapse
+          }
+
+          button,select {
+              text-transform: none
+          }
+
+
+          button,[type=button],[type=reset],[type=submit] {
+              -webkit-appearance: button;
+              background-color: transparent;
+              background-image: none
+          }
+
+          ol,ul,menu {
+              list-style: none;
+              margin: 0;
+              padding: 0
+          }
+
+          img,svg,video,canvas,audio,iframe,embed,object {
+              display: block;
+              vertical-align: middle
+          }
+
+          img,video {
+              max-width: 100%;
+              height: auto
+          }
+
+          [hidden] {
+              display: none
+          }
+
+          .checkbox-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* Spacing between checkboxes */
+            
+        }
+        .checkbox-container input[type="checkbox"] {
+            margin: 0; /* Remove default margin */
+            height: auto;
+            width: auto;
+           
+        }
+        .checkbox-container label {
+            font-size: 16px;
+            
+           
+        }
+        img{
+            height: 210px;
+        }
+
+        div{
+            
+            margin: auto;
+            height: 250px;
+            width: 350px;
+            padding: auto;
+            
+        }
+        </style>
+
+
+        
+
+
+
+
+        <script>
+            const questions = {
+                ertugurl: [
+                    "ما هو العنصر الأكثر وفرة في الكون؟",
+                    "ما هو اسم الكوكب الأحمر؟",
+                    "كم عدد كواكب المجموعة الشمسية؟"
+                ],
+                history: [
+                    "في أي عام بدأت الحرب العالمية الأولى؟",
+                    "من هو مكتشف أمريكا؟",
+                    "ما هي أقدم حضارة معروفة في التاريخ؟"
+                ],
+                sports: [
+                    "كم عدد اللاعبين في فريق كرة القدم؟",
+                    "من هو اللاعب الذي فاز بأكبر عدد من كرات الذهبية؟",
+                    "ما هي الرياضة التي تُلعب في ويمبلدون؟"
+                ]
+            };
+    
+            let currentQuestions = [];
+            let currentIndex = 0;
+    
+            function startGame() {
+                const selectedCategories = document.querySelectorAll(".categoryCheckbox:checked");
+                currentQuestions = [];
+                selectedCategories.forEach(checkbox => {
+                    currentQuestions.push(...questions[checkbox.value]);
+                });
+                shuffleArray(currentQuestions);
+                currentIndex = 0;
+                document.getElementById("questionContainer").classList.remove("hidden");
+                nextQuestion(); 
+            }
+    
+            function nextQuestion() {
+                if (currentIndex < currentQuestions.length) {
+                    document.getElementById("questionText").innerText = currentQuestions[currentIndex];
+                    currentIndex++;
+                } else {
+                    alert("انتهت الأسئلة!");
+                    document.getElementById("questionContainer").classList.add("hidden");
+                }
+            }
+    
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                let selectedOptions = [];
+                checkboxes.forEach(box => {
+                    if (box.checked) {
+                        selectedOptions.push(box.id);
+                    }
+                });
+                console.log('تم اختيار: ', selectedOptions);
+            });
+        });
+        </script>
+
+
+
+        <nav class="nav-custom max-md:grid-rows-[0fr]">
+
+        <div class="max-md:min-h-0">
+
+        <ul class="grid grid-flow-row font-bold md:grid-flow-col items-center gap-1 lg:gap-3 xl:gap-5 max-md:p-4">
+        <li><a class="nav-link !shadow-none !outline-none focus:outline-none focus-within:outline-none focus:shadow-none active" href="/start-game" aria-current="page">العب</a>
+        </li>
+        <li><a class="nav-link !shadow-none !outline-none focus:outline-none focus-within:outline-none focus:shadow-none" href="/">قصتنا</a>
+        </li>
+        <li><a class="nav-link !shadow-none !outline-none focus:outline-none focus-within:outline-none focus:shadow-none" href="/contact-us">تواصل معنا </a>
+        </li>
+        <li><a class="nav-link !shadow-none !outline-none focus:outline-none focus-within:outline-none focus:shadow-none" href="/my-history">ألعابي </a>
+        </li>
+
+        </ul>
+
+        </div>
+        
+        </nav>
+
+        <header class="--apply-gradient border-b-2 border-grayLight rounded-tl-[1rem] rounded-tr-[1rem] landscape:h-20">
+        <div class="flex flex-col landscape:flex-row landscape:space-y-0 justify-between items-center landscape:space-x-4 portrait:pb-5">
+        <a class="flex flex-1 items-center space-x-2" href="/">
+        <img class="w-[150px]" src="https://media.golbha.com/8d61aad0-d7ec-4678-8b0a-4cc225ab4cbf/images/logo-transparent.png" alt="قولبها .. عدل قبل لا تجاوب!">
+        </a>
+        <nav class="headerMenu">
+        <button type="button" class="inline-flex gap-x-2 items-center rounded-[15px] font-medium transition-colors duration-200 px-4 py-2 text-base border-2 border-grayLight/30 bg-primary/10 text-white hover:bg-primary/40">
+        <svg class="size-5 lg:size-6 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;">
+        <path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10zm0 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd">
+        </path>
+        </svg>
+        </button>
+        <a class="inline-flex gap-x-2 items-center rounded-[15px] font-medium transition-colors duration-200 px-4 py-2 text-base bg-red hover:bg-red/80 text-white" disabled="false" href="https://golbha.com/start-game"><span class="truncate text-xl hidden md:block">لعبة جديدة</span><span class="md:hidden"><svg class="size-5 lg:size-6 text-white" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"><path d="M8 0q-.264 0-.523.017l.064.998a7 7 0 0 1 .918 0l.064-.998A8 8 0 0 0 8 0M6.44.152q-.52.104-1.012.27l.321.948q.43-.147.884-.237L6.44.153zm4.132.271a8 8 0 0 0-1.011-.27l-.194.98q.453.09.884.237zm1.873.925a8 8 0 0 0-.906-.524l-.443.896q.413.205.793.459zM4.46.824q-.471.233-.905.524l.556.83a7 7 0 0 1 .793-.458zM2.725 1.985q-.394.346-.74.74l.752.66q.303-.345.648-.648zm11.29.74a8 8 0 0 0-.74-.74l-.66.752q.346.303.648.648zm1.161 1.735a8 8 0 0 0-.524-.905l-.83.556q.254.38.458.793l.896-.443zM1.348 3.555q-.292.433-.524.906l.896.443q.205-.413.459-.793zM.423 5.428a8 8 0 0 0-.27 1.011l.98.194q.09-.453.237-.884zM15.848 6.44a8 8 0 0 0-.27-1.012l-.948.321q.147.43.237.884zM.017 7.477a8 8 0 0 0 0 1.046l.998-.064a7 7 0 0 1 0-.918zM16 8a8 8 0 0 0-.017-.523l-.998.064a7 7 0 0 1 0 .918l.998.064A8 8 0 0 0 16 8M.152 9.56q.104.52.27 1.012l.948-.321a7 7 0 0 1-.237-.884l-.98.194zm15.425 1.012q.168-.493.27-1.011l-.98-.194q-.09.453-.237.884zM.824 11.54a8 8 0 0 0 .524.905l.83-.556a7 7 0 0 1-.458-.793zm13.828.905q.292-.434.524-.906l-.896-.443q-.205.413-.459.793zm-12.667.83q.346.394.74.74l.66-.752a7 7 0 0 1-.648-.648zm11.29.74q.394-.346.74-.74l-.752-.66q-.302.346-.648.648zm-1.735 1.161q.471-.233.905-.524l-.556-.83a7 7 0 0 1-.793.458zm-7.985-.524q.434.292.906.524l.443-.896a7 7 0 0 1-.793-.459zm1.873.925q.493.168 1.011.27l.194-.98a7 7 0 0 1-.884-.237zm4.132.271a8 8 0 0 0 1.012-.27l-.321-.948a7 7 0 0 1-.884.237l.194.98zm-2.083.135a8 8 0 0 0 1.046 0l-.064-.998a7 7 0 0 1-.918 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z"></path></svg></span></a><a class="inline-flex gap-x-2 items-center rounded-[15px] font-medium transition-colors duration-200 px-4 py-2 text-base bg-black hover:bg-black/80 text-white" disabled="false" href="https://golbha.com/games"><span class="truncate text-xl hidden md:block">العابي</span><span class="md:hidden"><svg class="size-5 lg:size-6 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"><path d="M216.86,207.57a28,28,0,0,1-24.66-7.77L150.09,152H172a51.94,51.94,0,0,0,51.2-61h0l16.36,84.17A28,28,0,0,1,216.86,207.57Z" opacity="0.2"></path><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"></path></svg></span></a><div class="hidden sm:block"><a class="inline-flex gap-x-2 items-center rounded-[15px] font-medium transition-colors duration-200 px-4 py-2 text-base bg-primary hover:bg-primary/80 text-white" disabled="false" href="https://golbha.com/free-games"><svg class="size-5 md:size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-darkreader-inline-stroke="" style="--darkreader-inline-stroke: currentColor;"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"></path></svg></a></div><a class="inline-flex gap-x-2 items-center rounded-[15px] font-medium transition-colors duration-200 px-4 py-2 text-base border-2 border-grayLight/30 bg-primary/10 text-white hover:bg-primary/40" disabled="false" href="https://golbha.com/packages"><svg class="size-6" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" data-darkreader-inline-fill="" style="--darkreader-inline-fill: currentColor;"><path d="M8 0q-.264 0-.523.017l.064.998a7 7 0 0 1 .918 0l.064-.998A8 8 0 0 0 8 0M6.44.152q-.52.104-1.012.27l.321.948q.43-.147.884-.237L6.44.153zm4.132.271a8 8 0 0 0-1.011-.27l-.194.98q.453.09.884.237zm1.873.925a8 8 0 0 0-.906-.524l-.443.896q.413.205.793.459zM4.46.824q-.471.233-.905.524l.556.83a7 7 0 0 1 .793-.458zM2.725 1.985q-.394.346-.74.74l.752.66q.303-.345.648-.648zm11.29.74a8 8 0 0 0-.74-.74l-.66.752q.346.303.648.648zm1.161 1.735a8 8 0 0 0-.524-.905l-.83.556q.254.38.458.793l.896-.443zM1.348 3.555q-.292.433-.524.906l.896.443q.205-.413.459-.793zM.423 5.428a8 8 0 0 0-.27 1.011l.98.194q.09-.453.237-.884zM15.848 6.44a8 8 0 0 0-.27-1.012l-.948.321q.147.43.237.884zM.017 7.477a8 8 0 0 0 0 1.046l.998-.064a7 7 0 0 1 0-.918zM16 8a8 8 0 0 0-.017-.523l-.998.064a7 7 0 0 1 0 .918l.998.064A8 8 0 0 0 16 8M.152 9.56q.104.52.27 1.012l.948-.321a7 7 0 0 1-.237-.884l-.98.194zm15.425 1.012q.168-.493.27-1.011l-.98-.194q-.09.453-.237.884zM.824 11.54a8 8 0 0 0 .524.905l.83-.556a7 7 0 0 1-.458-.793zm13.828.905q.292-.434.524-.906l-.896-.443q-.205.413-.459.793zm-12.667.83q.346.394.74.74l.66-.752a7 7 0 0 1-.648-.648zm11.29.74q.394-.346.74-.74l-.752-.66q-.302.346-.648.648zm-1.735 1.161q.471-.233.905-.524l-.556-.83a7 7 0 0 1-.793.458zm-7.985-.524q.434.292.906.524l.443-.896a7 7 0 0 1-.793-.459zm1.873.925q.493.168 1.011.27l.194-.98a7 7 0 0 1-.884-.237zm4.132.271a8 8 0 0 0 1.012-.27l-.321-.948a7 7 0 0 1-.884.237l.194.98zm-2.083.135a8 8 0 0 0 1.046 0l-.064-.998a7 7 0 0 1-.918 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z"></path></svg><span class="truncate text-white font-bold text-lg landscape:text-xl">رصيد العابك :</span><span class="text-white font-bold text-lg landscape:text-xl">0</span></a></nav><!----><!----></div>
+        </header>

@@ -1,0 +1,134 @@
+ const questionsDB = {
+
+      // اسلامي
+      "اسلامي": {
+        "100": {
+          question: "ما هو أول مسجد بُني في الإسلام؟",
+          type: "image",
+           src: "image/mosque.jpg",
+          answer: "مسجد قباء"
+        },
+        "200": {
+          question: "استمع إلى هذا الصوت وحدد السورة:",
+          type: "audio",
+          src: "audio/012 (mp3cut.net).mp3",
+          answer: "سورة يوسف"
+        },
+        "300": {
+          question: "من هو الصحابي الذي لقب بـ 'أمين هذه الأمة'؟",
+          answer: "أبو عبيدة عامر بن الجراح",
+          src: "audio/012 (mp3cut.net).mp3",
+          type: "text"          
+        },
+        "400": {
+          question: "كم عدد المرات التي ورد فيها اسم جبريل عليه السلام في القرآن؟",
+          type: "text",
+          answer: "3 مرات"
+        },
+        "500": {
+          question: "ما اسم أول جبل وُضع في الأرض؟",
+          type: "text",
+          answer: "جبل أبي قبيس"
+        }
+      },
+
+      // ارطغرل
+      "ارطغرل": {
+        "100": {
+          question: "من هو والد أرطغرل؟",
+          type: "text",
+          answer: "سليمان شاه"
+        },
+        "200": {
+          question: "شاهد المقطع وحدد الشخصية:",
+          type: "video",
+          src: "media/https://www.youtube.com/results?search_query=%D8%AA%D9%88%D8%B1%D8%BA%D9%88%D8%AA+.mp4",
+          answer: "تورغوت ألب"
+        },
+        "300": {
+          question: "كم عدد اخوة ارطغرل ؟:",
+          type: "image",
+          src: "image/ertugurl(1).jpeg",
+          answer: "3"
+        },
+        "400": {
+          question: "ما اسم القلعة التي استولى عليها أرطغرل من فرسان المعبد؟",
+          type: "text",
+          answer: "قلعة كاراجيسار"
+        },
+        "500": {
+          question: "من هو الأمير المغولي الذي تسبب في مذبحة قبيلة الكايي؟",
+          type: "text",
+          answer: "بايچو نويان"
+        }
+      },
+
+       // التاريخ
+      "التاريخ": {
+        "100": {
+            question: "في أي عام سقطت الأندلس بشكل نهائي؟",
+            type: "audio",
+            answer: "عام 1492م",
+             src: "https://ls11.arabmelody.net/2049/L7n_me_Mte_Alqak_44110.mp3",
+                },
+        "200": {
+          question: "من هو السلطان العثماني الذي فتح القسطنطينية؟",
+          type: "text",
+          answer: "السلطان محمد الفاتح"
+        },
+        "300": {
+          question: "من هو الخليفة العباسي الذي بنى مدينة بغداد؟",
+          type: "text",
+          answer: "أبو جعفر المنصور"
+        },
+        "400": {
+          question: "ما اسم المعركة التي هزم فيها جيش المسلمين الإمبراطورية الفارسية؟",
+          type: "text",
+          answer: "معركة القادسية"
+        },
+        "500": {
+            question: "في أي عام وقعت معركة واترلو الشهيرة؟",
+            type: "text",
+            answer: "عام 1815م"
+        }
+      },
+
+      // البوكيمون
+      "البوكيمون": {
+        "100": {
+            question: "ما اسم هذا البوكيمون؟",
+            type: "image",
+            src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/006.png",
+            answer: "تشاريزارد (Charizard)"
+        },
+        "200": {
+            question: "ما اسم هذا البوكيمون؟",
+            type: "image",
+            src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/094.png",
+            answer: "Gengar"
+        },
+        "300": {
+            question: "ما اسم هذا البوكيمون؟",
+            type: "image",
+            src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/001.png",
+            answer: "Bulbasaur"
+        },
+        "400": {
+          question: "ما اسم هذا البوكيمون؟",
+          type: "image",
+          src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/887.png",
+          answer: "Dragapult"
+        },
+        "500": {
+            question: "ما اسم هذا البوكيمون؟",
+            type: "image",
+            src: "https://assets.pokemon.com/assets/cms2/img/pokedex/full/022.png",
+            answer: "Fearow"
+        }
+      }
+
+
+      
+    };
+
+  

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>main page</title>
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+       <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+       <link href="style.css" rel="stylesheet">
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+      <style>
+        body {
+          background: #f1f1f1;
+          display: block;
+          flex-direction: column;
+          font-family: 'Tajawal', sans-serif;
+        }
+
+        header {
+          background-color: #00695c;
+          color: rgb(241, 7, 7);
+          padding: 20px;<script
+          text-align: center;
+          font-size: 28px;
+          letter-spacing: 1px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        img.logo {
+          width: 100px;
+        }
+
+        .flex{
+          display: inline;
+        }
+
+        .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  .dropdown-content a {
+    display: block;
+    padding: 10px 15px;
+    color: #000;
+    text-decoration: none;
+  }
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+  }
+
+
+      </style>
+</head>
+<body>
+    <header style="display: flex; justify-content: space-between; align-items: center; background-color: #00695c; padding: 10px; font-family:'Cairo', sans-serif;">
+      <canvas id="canvas" width="100" height="100" style="background-color:#00695c">Sorry, your browser does not support canvas.</canvas>
+
+      <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        let radius = canvas.height / 2;
+        ctx.translate(radius, radius);
+        radius *= 0.90;
+        setInterval(drawClock, 1000);
+
+        function drawClock() {
+          drawFace(ctx, radius);
+          drawNumbers(ctx, radius);
+          drawTime(ctx, radius);
+        }
+
+        function drawFace(ctx, radius) {
+          const grad = ctx.createRadialGradient(0, 0, radius * 0.95, 0, 0, radius * 1.05);
+          grad.addColorStop(0, '#333');
+          grad.addColorStop(0.5, 'white');
+          grad.addColorStop(1, '#333');
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+          ctx.fillStyle = 'white';
+          ctx.fill();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = radius * 0.1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, radius * 0.1, 0, 2 * Math.PI);
+          ctx.fillStyle = '#333';
+          ctx.fill();
+        }
+
+        function drawNumbers(ctx, radius) {
+          ctx.font = radius * 0.15 + "px arial";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          for (let num = 1; num < 13; num++) {
+            let ang = num * Math.PI / 6;
+            ctx.rotate(ang);
+            ctx.translate(0, -radius * 0.85);
+            ctx.rotate(-ang);
+            ctx.fillText(num.toString(), 0, 0);
+            ctx.rotate(ang);
+            ctx.translate(0, radius * 0.85);
+            ctx.rotate(-ang);
+          }
+        }
+
+        function drawTime(ctx, radius) {
+          const now = new Date();
+          let hour = now.getHours();
+          let minute = now.getMinutes();
+          let second = now.getSeconds();
+          hour %= 12;
+          hour = (hour * Math.PI / 6) + (minute * Math.PI / (6 * 60)) + (second * Math.PI / (360 * 60));
+          drawHand(ctx, hour, radius * 0.5, radius * 0.07);
+          minute = (minute * Math.PI / 30) + (second * Math.PI / (30 * 60));
+          drawHand(ctx, minute, radius * 0.8, radius * 0.07);
+          second = second * Math.PI / 30;
+          drawHand(ctx, second, radius * 0.9, radius * 0.02);
+        }
+
+        function drawHand(ctx, pos, length, width) {
+          ctx.beginPath();
+          ctx.lineWidth = width;
+          ctx.lineCap = "round";
+          ctx.moveTo(0, 0);
+          ctx.rotate(pos);
+          ctx.lineTo(0, -length);
+          ctx.stroke();
+          ctx.rotate(-pos);
+        }
+      </script>
+      <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let points = parseInt(localStorage.getItem("points")) || 0;
+    let balance = parseInt(localStorage.getItem("balance")) || 0;
+
+    // تحويل النقاط إلى رصيد تلقائياً (كل 20 نقطة = 1 رصيد)
+    while (points >= 20) {
+      points -= 20;
+      balance += 1;
+    }
+
+    localStorage.setItem("points", points);
+    localStorage.setItem("balance", balance);
+
+    document.getElementById("user-points").textContent = points;
+    document.getElementById("user-balance").textContent = balance;
+  });
+</script>
+
+
+     <nav class="d-flex align-items-center gap-2">
+  <i class="fa-solid fa-coins text-white"></i>
+  <span style="color: white; font-weight: bold; font-size: 18px;">
+    نقاطك:
+    <span id="user-points" class="badge bg-success text-white" style="font-size: 18px;">0</span>
+  </span>
+  <span style="color: white; font-weight: bold; font-size: 18px; margin-right: 15px;">
+    رصيدك:
+    <span id="user-balance" class="badge bg-warning text-dark" style="font-size: 18px;">0</span>
+  </span>
+</nav>
+
+      
+
+      <div style="color: white; font-size: 24px;"></div>
+
+      <a><img class="logo" src="image/jawbnny.png" style="border-radius: 12px;"></a>
+    </header>
+
+    <div class="header">
+      <div class="dropdown" style="position: relative; display: inline-block;">
+  <button class="dropbtn btn btn-light border rounded-circle p-2" style="font-size: 18px;">
+    <i class="fa-regular fa-user"></i>
+  </button>
+  <div class="d-flex align-items-center mt-2" style="gap: 10px;">
+   
+    <div id="userInfo" style="text-align: right;">
+      <strong id="usernameDisplay" style="font-size: 16px; color: #333;">مرحباً، زائر</strong>
+    </div>
+    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+  </div>
+  <div class="dropdown-content bg-white border shadow-sm rounded" style="position: absolute; min-width: 160px; display: none; z-index: 1;">
+    <a class="dropdown-item" href="MyAccount.html">حسابي</a>
+    <a class="dropdown-item" href="signIn.html">تسجيل دخول</a>
+    <a class="dropdown-item text-danger" href="#" onclick="logoutUser()">تسجيل خروج</a>
+  </div>
+</div>
+     
+
+      <ul class="grid-8">
+        <li class="list active">
+          <a href="balance.html">
+            <span class="icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+            <div style="background-color: brown; border-radius: 8px; color: #f1f1f1; width: 58px;">
+              <p>الرصيد</p>
+            </div>
+          </a>
+        </li>
+
+        <li class="list active">
+          <a href="question-section.html" onclick="startNewGame()">
+            <span class="icon"><i class="fa-solid fa-question"></i></span>
+            <p>انشاء لعبة</p>
+          </a>
+        </li>
+
+        <li class="list">
+          <a href="MyGame.html">
+            <span class="icon"><i class="fa-solid fa-clipboard-question"></i></span>
+            <p>العابي</p>
+          </a>
+        </li>
+
+        <li class="list">
+          <a href="#">
+            <span class="icon"><i class="fa-solid fa-earth-americas"></i></span>
+            <p>اللغة</p>
+          </a>
+        </li>
+
+        <li class="list">
+          <a href="#">
+            <span class="icon"><i class="fa-solid fa-gears"></i></span>
+            <p>الاعدادات</p>
+          </a>
+        </li>
+      </ul>
+
+      <section>
+        <a class="logo"><img width="150px" src="image/jawbnny.png" alt="jawbny" style="border-radius: 12px;"></a>
+        <div class="container-section">
+          <div class="flex">
+            <div class="font-cairo">
+              <h3 class="main-font">اختصار اللعبة</h3>
+              <p class="about-question">
+                اللعبة تحتوي على 6 فئات من اختيارك من ضمن قائمة الفئات، ومن ثم تبدأ بالإجابة على الأسئلة الموجودة بالفئات المختارة، ولكي تفوز في اللعبة يجب أن تكون الإجابة صحيحة وتجمع النقاط من الأسئلة.
+              </p>
+            </div>
+            <figure class="background-image"></figure>
+          </div>
+        </div>
+      </section><br><br>
+
+      <section>
+       <img src="image/alfeaat 2025-06-16 204627.png" style=" height: 410px;">
+              <div class="container-section">
+          <div class="flex">
+            <div class="font-cairo">
+              <h3 class="main-font"> طريقة اللعب</h3>
+              <p class="about-question">
+               عند اختيار الفئات يجب عليك اجابة الاسئلة لكي تحصل على النقاط ثم الفوز*
+              </p>
+                <p class="about-question">
+                    عند انتهاء االوقت تظهر الاجابة تلقائي فيجب عليك ان تجيب قبل الانتهاء من الوقت*
+                </p>
+
+            </div>
+            </div>
+        </div>
+      </section>
+
+
+    </div>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script>
+      const list = document.querySelectorAll(".list");
+      function activeLink() {
+        list.forEach((item) => item.classList.remove("active"));
+        this.classList.add("active");
+      }
+      list.forEach((item) => item.addEventListener("click", activeLink));
+
+      function logoutUser() {
+        alert("تم تسجيل الخروج بنجاح!");
+        // هنا يمكنك إزالة بيانات المستخدم من التخزين المحلي أو الجلسة
+        window.location.href = "signIn.html"; // إعادة التوجيه لصفحة تسجيل الدخول
+      }
+
+      // عند تحميل الصفحة، عرض الرصيد المحفوظ
+  document.addEventListener("DOMContentLoaded", function () {
+    const balance = localStorage.getItem("balance") || 0;
+    document.getElementById("user-balance").textContent = balance;
+  });
+
+  // عند الضغط على زر الدفع
+  document.getElementById("pay-button").addEventListener("click", function () {
+    const amount = prompt("كم المبلغ الذي تريد دفعه؟");
+    if (amount && !isNaN(amount)) {
+      let current = parseInt(localStorage.getItem("balance")) || 0;
+      current += parseInt(amount);
+      localStorage.setItem("balance", current);
+      document.getElementById("user-balance").textContent = current;
+      alert("تم الدفع بنجاح! المبلغ المضاف: " + amount + " ريال");
+    } else {
+      alert("يرجى إدخال مبلغ صالح.");
+    }
+  });
+
+
+// مثال على ربط واجهة الدفع بـ API خارجي مثل Stripe
+// هذا مجرد نموذج تمثيلي ويجب استخدام HTTPS و backend آمن فعليًا
+
+// عند الضغط على زر الدفع
+const payButton = document.getElementById("pay-now");
+
+payButton.addEventListener("click", async function () {
+  try {
+    // الاتصال بـ API لإنشاء عملية دفع
+    const response = await fetch("https://your-backend.com/api/create-payment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        amount: 100, // المبلغ الذي سيتم دفعه
+        currency: "KWD", // العملة
+        username: localStorage.getItem("username") || "guest"
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.checkoutUrl) {
+      // فتح بوابة الدفع في صفحة جديدة أو الانتقال إليها
+      window.location.href = data.checkoutUrl;
+    } else {
+      alert("فشل إنشاء رابط الدفع.");
+    }
+  } catch (error) {
+    console.error("خطأ في الدفع:", error);
+    alert("حدث خطأ أثناء عملية الدفع.");
+  }
+});
+
+ function startNewGame() {
+      localStorage.clear();
+      window.location.href = "question-section.html"; // صفحة اختيار الفئات
+    }
+    </script>
+    <script>
+  function startNewGame() {
+    let balance = parseInt(localStorage.getItem("balance")) || 0;
+
+    if (balance < 1) {
+      alert("لا يوجد لديك رصيد كافٍ. يرجى شحن الرصيد أولاً.");
+      return;
+    }
+
+    balance -= 1;
+    localStorage.setItem("balance", balance);
+    document.getElementById("user-balance").textContent = balance;
+
+    // يمكن تخزين اللعبة في سجل خاص إن لزم
+    window.location.href = "question-section.html"; // الانتقال لإنشاء اللعبة
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+  if (user && user.username) {
+    const usernameDisplay = document.getElementById("usernameDisplay");
+    if (usernameDisplay) {
+      usernameDisplay.textContent = user.username;
+    }
+  }
+});
+ 
+</script>
+
+<script>
+  function startNewGame() {
+    let balance = parseInt(localStorage.getItem("balance")) || 0;
+
+    if (balance < 1) {
+      alert("لا يوجد لديك رصيد كافٍ. يرجى شحن الرصيد أولاً.");
+      return;
+    }
+
+    // خصم رصيد
+    balance -= 1;
+    localStorage.setItem("balance", balance);
+    document.getElementById("user-balance").textContent = balance;
+
+    // مسح بيانات اللعبة السابقة
+    localStorage.removeItem("selectedCategories");
+    localStorage.removeItem("selectedQuestions");
+    localStorage.removeItem("currentQuestion");
+
+    // تهيئة بيانات جديدة للعبة
+    localStorage.setItem("gameStarted", true);
+
+    // التوجيه إلى صفحة اختيار الفئات أو الأسئلة
+    window.location.href = "question-section.html";
+  }
+</script>
+
+
+
+
+
+</body>
+</html>

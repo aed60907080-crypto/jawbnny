@@ -1,0 +1,332 @@
+
+
+
+              /* Navigation Bars*/
+              @import url("https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  
+}
+:root {
+  --clr: #222327;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--clr);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Indicator Transitions */
+.navigation ul li:nth-child(1).active ~ .indicator {
+  transform: translateX(calc(70px * 0));
+}
+.navigation ul li:nth-child(2).active ~ .indicator {
+  transform: translateX(calc(70px * 1));
+}
+.navigation ul li:nth-child(3).active ~ .indicator {
+  transform: translateX(calc(70px * 2));
+}
+.navigation ul li:nth-child(4).active ~ .indicator {
+  transform: translateX(calc(70px * 3));
+}
+.navigation ul li:nth-child(5).active ~ .indicator {
+  transform: translateX(calc(70px * 4));
+}
+@media (min-width: 576px) {
+.main{
+   --darkreader-bg--tw-bg-opacity: 1;
+     background-color: gold;
+     padding-top: 1rem;
+     padding-bottom: 1rem;
+     
+    
+   --tw-bg-opacity: 1;
+     background-color: rgb(239 239 239 / var(--tw-bg-opacity));
+     position: relative;
+
+
+}
+}
+
+div{
+  display: block;
+  unicode-bidi: isolate;
+}
+
+@media (min-width: 576px) {
+    .page {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+.gap .flex{
+  gap: .25rem;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  
+}
+.grid-cols-1{
+  grid-auto-flow: column;
+  align-items: center;
+  display: grid;
+  gap: .375rem;
+  gap: .75rem;
+  gap: 1rem;
+}
+
+.photo{
+  place-content: center;
+  width: 3.5rem;
+  
+  height: 3.5rem;
+  display: grid;
+  
+
+}
+
+a{
+  color: inherit;
+  text-decoration-color: inherit;
+  text-decoration: inherit;
+
+}
+
+img{
+  max-width: 100%;
+    height: auto;
+    display: block;
+    vertical-align: middle;
+
+
+}
+
+ul{
+  text-align: center;
+  font-weight: 700;
+  list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: .25rem;
+
+}
+
+.profile{
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: .875rem;
+}
+
+.flex-profile{
+  row-gap: .625rem;
+  row-gap: .25rem;
+  gap: .625rem;
+  gap: .25rem;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+.text-name{
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.5rem;
+      font-size: .75rem;
+      line-height: 1rem;
+      text-align: left;
+      cursor: pointer;
+      max-width: 20rem;
+      overflow: hidden;
+      display: -webkit-box;
+     -webkit-box-orient: vertical;
+     -webkit-line-clamp: 2;
+}
+.page{
+  padding-left: 5.25rem;
+        padding-right: 5.25rem;
+      
+}
+
+.font-cairo{
+  font: white;
+}
+
+.main-font{
+  font-size: 2.25rem;
+        line-height: 2.5rem;
+        color: #000000;
+        text-align:right;
+}
+.about-question{
+  text-align:right;
+  color: rgb(0, 0, 0);
+ 
+  font-size: 1.125rem;
+    line-height: 1.75rem;
+    margin-top: 2.25rem;
+}
+
+.flex{
+  align-items: center;
+  display: flex
+
+}
+
+.header {
+   display: block;
+    background-color: #f1f1f1;
+     padding-right: 10%;
+    padding-left: 10%;
+}
+
+/* Style the header links */
+.header a {
+  float: right !important;
+    color: black;
+    text-align: center !important;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 25px;
+    border-radius: 4px;
+    margin: 4px;
+}
+
+
+/* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
+.header a.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+/* Change the background color on mouse-over */
+.header a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+/* Style the active/current link*/
+.header a.active {
+  background-color: dodgerblue;
+  color: white;
+}
+
+/* Float the link section to the right */
+.header-right {
+  float: right;
+}
+
+/* Add media queries for responsiveness - when the screen is 500px wide or less, stack the links on top of each other */
+@media screen and (max-width: 500px) {
+  .header a {
+    float: none;
+    display: block;
+    text-align: left;
+  }
+  .header-right {
+    float: none;
+  }
+}
+
+li{
+  display: inline-block;
+}
+
+.dropbtn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: block;
+  width: 230px;
+  background: #ffffff;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  width: 93%;
+  text-align: right !important;
+  background: #f1f1f1;
+}
+
+.dropdown-content a:hover {
+  color: rgb(255, 255, 255);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  width: 93%;
+  text-align: right !important;
+  background: #000000!important;
+}
+
+.dropdown-content a:hover {background-color: #f1f1f1}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  background-color: #3e8e41;
+}
+
+
+
+
+
+
+
+
+
+
+
+p,h1,h2,h3,h4,h5,h6,span,div {
+       font-family: 'Cairo';
+       font: bold;
+}
+

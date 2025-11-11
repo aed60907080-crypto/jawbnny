@@ -1,0 +1,19 @@
+{
+  "البوكيمون": {
+    "500": [
+      {
+        "question": "ما اسم هذا البوكيمون الأسطوري الذي يمثل الزمن؟",
+        "type": "image",
+        "src": "https://assets.pokemon.com/assets/cms2/img/pokedex/full/483.png",
+        "answer": "ديالجا",
+        "answerMediaType": "image",
+        "answerMediaSrc": "https://assets.pokemon.com/assets/cms2/img/pokedex/full/483.png"
+      },
+      {
+        "question": "أي بوكيمون يمكنه التطور إلى 8 أشكال مختلفة؟",
+        "type": "text",
+        "answer": "إيفي (Eevee)"
+      }
+    ]
+  }
+}
